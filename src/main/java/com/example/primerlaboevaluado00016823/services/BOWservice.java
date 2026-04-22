@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+//Enviar al correo 00146322
+
 @Service
 @RequiredArgsConstructor
 public class BOWservice {
@@ -24,9 +26,10 @@ public class BOWservice {
                 .toList();
     }
 
-    public List<BOW> getFreeUniqueViruses(String virus) {
+    public List<String> getFreeUniqueViruses() {
         return repository.getBOWS().stream()
-                .filter( BOW -> BOW.getVirus_base().equals(virus))
+                .filter(BOW -> BOW.getEstado_actual().equals("En libertad"))
+                .map(BOW::getVirus_base)
                 .distinct()
                 .toList();
     }
